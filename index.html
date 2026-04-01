@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Sayangku ❤️</title>
+    <style>
+        /* CSS UNTUK DESAIN */
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Poppins', sans-serif; /* Pastikan font ini terload */
+            background: linear-gradient(135deg, #ffebee 0%, #fce4ec 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Supaya hujan hati tidak bikin scroll */
+        }
+
+        /* Container Utama */
+        .container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(216, 27, 96, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            backdrop-filter: blur(10px); /* Efek kaca buram */
+            border: 2px solid #f8bbd0;
+            z-index: 10;
+            opacity: 0; /* Mulai dari transparan */
+            transform: translateY(20px);
+            animation: fadeInPage 1s ease-out forwards;
+        }
+
+        /* Foto Profil */
+        .photo-frame {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            overflow: hidden;
+            border: 6px solid white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Agar foto pas di frame bulat */
+        }
+
+        /* Teks */
+        h1 {
+            color: #d81b60;
+            font-size: 26px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .romantic-text {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            min-height: 100px; /* Jaga tinggi agar tombol tidak lompat */
+        }
+
+        /* Tombol */
+        .btn-play {
+            background: linear-gradient(45deg, #ff80ab, #f06292);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(240, 98, 146, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-play:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 8px 20px rgba(240, 98, 146, 0.6);
+        }
+
+        /* Animasi Hujan Hati */
+        .heart-rain {
+            position: absolute;
+            color: #ff80ab;
+            font-size: 20px;
+            opacity: 0.7;
+            animation: rain linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes rain {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes fadeInPage {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <audio id="myAudio" loop>
+        <source src="lagu.mpeg" type="audio/mpeg">
+        Browser kamu tidak mendukung audio.
+    </audio>
+
+    <div class="container">
+        <div class="photo-frame">
+            <img src="ayang.jpeg" alt="Foto Pacar">
+        </div>
+        <h1>Happy Birthday, Cinta! ❤️</h1>
+        <div class="romantic-text" id="typewriter"></div>
+        <button class="btn-play" id="startBtn" onclick="initiateRomance()">Buka Kejutan</button>
+    </div>
+
+    <script>
+        // KATA-KATA ROMANTIS (Ganti sesuai keinginanmu)
+        const romanticWishes = [
+            "Selamat ulang tahun, Sayangku...",
+            "Hari ini adalah hari favoritku, karena di hari ini orang paling istimewa bagiku dilahirkan.",
+            "Terima kasih sudah lahir dan membawa kebahagiaan tak terkira ke dalam hidupku.",
+            "Aku bersyukur setiap detik bisa bersamamu. Semoga semua impianmu terwujud.",
+            "Aku akan selalu mencintaimu, hari ini, besok, dan selamanya. ❤️"
+        ];
+
+        let wishIndex = 0;
+        let charIndex = 0;
+        const textElement = document.getElementById('typewriter');
+        const audio = document.getElementById('myAudio');
+        const btn = document.getElementById('startBtn');
+
+        // Fungsi Mengetik
+        function typeWriter() {
+            if (wishIndex < romanticWishes.length) {
+                if (charIndex < romanticWishes[wishIndex].length) {
+                    textElement.innerHTML += romanticWishes[wishIndex].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeWriter, 80); // Kecepatan ngetik
+                } else {
+                    // Selesai satu kalimat, lanjut ke kalimat berikutnya setelah jeda
+                    setTimeout(() => {
+                        textElement.innerHTML = ''; // Hapus teks lama
+                        wishIndex++;
+                        charIndex = 0;
+                        typeWriter();
+                    }, 2500); // Jeda antar kalimat
+                }
+            } else {
+                // Selesai semua kalimat, ulangi dari awal
+                wishIndex = 0;
+                charIndex = 0;
+                setTimeout(typeWriter, 1000);
+            }
+        }
+
+        // Fungsi Memulai Romansa
+        function initiateRomance() {
+            // 1. Putar Musik
+            audio.play().catch(e => console.log("Audio autoplay diblokir:", e));
+            
+            // 2. Sembunyikan Tombol
+            btn.style.display = 'none';
+
+            // 3. Mulai Efek Mengetik
+            typeWriter();
+
+            // 4. Mulai Hujan Hati
+            startHeartRain();
+        }
+
+        // Fungsi Membuat Hati Berjatuhan
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-rain');
+            heart.innerHTML = '❤️'; // Bisa diganti emoji lain: 💖, 💕, 🌹
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's'; // Antara 2-5 detik
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px'; // Ukuran random
+
+            document.body.appendChild(heart);
+
+            // Hapus elemen hati setelah selesai jatuh agar tidak memenuhi memori
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        function startHeartRain() {
+            setInterval(createHeart, 300); // Buat hati baru setiap 300ms
+        }
+    </script>
+</body>
+</html>
